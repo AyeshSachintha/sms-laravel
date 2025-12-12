@@ -4,7 +4,6 @@
     $page_title = "Course List";
 @endphp
 
-
 @section('content')
 
     <div class="card shadow-sm mt-4">
@@ -15,6 +14,7 @@
 
         <div class="card-body">
 
+            {{-- success message --}}
             @if(session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
@@ -24,8 +24,7 @@
                 <tr>
                     <th>Course ID</th>
                     <th>Course Name</th>
-                    <th>Subjets</th>
-
+                    <th>Subject</th> {{-- FIXED (one subject only) --}}
                     <th width="170">Actions</th>
                 </tr>
                 </thead>
@@ -35,15 +34,18 @@
                     <tr>
                         <td>{{ $course->course_id }}</td>
                         <td>{{ $course->course_name }}</td>
+
                         <td>
-                            @if($course->subjects->count() > 0)
-                                <ul class="mb-0">
-                                    @foreach($course->subjects as $subject)
-                                        <li>{{ $subject->subject_name }}</li>
-                                    @endforeach
-                                </ul>
+                            {{--
+                                FIXED:
+                                Course has ONE subject on subject_id.
+                                So $course->subjects cannot be used.
+                                Use $course->subject instead.
+                            --}}
+                            @if($course->subject)
+                                {{ $course->subject->subject_name }}
                             @else
-                                <em>No subjects assigned</em>
+                                <em>No subject assigned</em>
                             @endif
                         </td>
 
@@ -56,6 +58,7 @@
                                   class="d-inline">
                                 @csrf
                                 @method('DELETE')
+
                                 <button class="btn btn-danger btn-sm"
                                         onclick="return confirm('Delete this course?')">
                                     Delete
