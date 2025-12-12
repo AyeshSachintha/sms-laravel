@@ -24,6 +24,8 @@
                 <tr>
                     <th>Course ID</th>
                     <th>Course Name</th>
+                    <th>Subjets</th>
+
                     <th width="170">Actions</th>
                 </tr>
                 </thead>
@@ -33,6 +35,18 @@
                     <tr>
                         <td>{{ $course->course_id }}</td>
                         <td>{{ $course->course_name }}</td>
+                        <td>
+                            @if($course->subjects->count() > 0)
+                                <ul class="mb-0">
+                                    @foreach($course->subjects as $subject)
+                                        <li>{{ $subject->subject_name }}</li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <em>No subjects assigned</em>
+                            @endif
+                        </td>
+
                         <td>
                             <a href="{{ route('course.edit', $course->course_id) }}"
                                class="btn btn-warning btn-sm">Edit</a>

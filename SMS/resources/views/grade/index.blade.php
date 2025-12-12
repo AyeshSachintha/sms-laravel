@@ -34,6 +34,8 @@
                 <tr>
                     <th width="100">Grade ID</th>
                     <th>Grade Name</th>
+                    <th>Class Name</th>
+
                     <th width="180">Actions</th>
                 </tr>
                 </thead>
@@ -44,6 +46,9 @@
 
                         <td class="fw-semibold">{{ $g->grade_id }}</td>
                         <td>{{ $g->grade_name }}</td>
+
+                        <td>{{ $g->class->class_name ?? 'N/A' }}</td>
+
 
 
 
