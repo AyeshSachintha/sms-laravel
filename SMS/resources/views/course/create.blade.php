@@ -20,12 +20,16 @@
                 <label>Course Name</label>
                 <input type="text" name="course_name" class="form-control mb-3">
 
-                <select name="class_id" required>
-                    <option value="">Select Class</option>
-                    @foreach($classes as $c)
-                        <option value="{{ $c->class_id }}">{{ $c->class_name }}</option>
+                <label class="mb-1">Subjects <span class="text-danger">*</span></label>
+                <select name="subject_ids[]" class="form-control mb-3" multiple required style="height: 200px;">
+                    <option value="">select multiple</option>
+                    @foreach($subjects as $s)
+                        <option value="{{ $s->subject_id }}">{{ $s->subject_name }}</option>
                     @endforeach
                 </select>
+                {{--<small class="text-muted">Hold Ctrl (Windows) or Cmd (Mac) to select multiple subjects.</small>--}}
+
+
 
 
 

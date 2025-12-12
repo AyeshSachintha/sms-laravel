@@ -26,6 +26,17 @@
                            value="{{ $grade->grade_name }}"
                            class="form-control mb-3">
 
+                    <label>Class</label>
+                    <select name="class_id" class="form-control mb-3">
+                        @foreach($classes as $c)
+                            <option value="{{ $c->class_id }}"
+                                {{ $grade->class_id == $c->class_id ? 'selected' : '' }}>
+                                {{ $c->class_name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+
                     <button class="btn btn-warning">Update</button>
                     <a href="{{ route('grade.index') }}" class="btn btn-secondary">Back</a>
                 </form>

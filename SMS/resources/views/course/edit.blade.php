@@ -1,9 +1,6 @@
 @extends('app')
 
-@php
-    $page_title = "Edit Course";
-@endphp
-
+@php $page_title = "Edit Course" @endphp
 
 @section('content')
     <div class="card shadow-sm mt-4 w-75 mx-auto">
@@ -20,10 +17,21 @@
                 <input type="number" value="{{ $course->course_id }}" class="form-control mb-3" disabled>
 
                 <label>Course Name</label>
-                <input type="text" name="course_name" value="{{ $course->course_name }}" class="form-control mb-3">
+                <input type="text" name="course_name" value="{{ $course->course_name }}" class="form-control mb-3" required>
 
-                <button class="btn btn-success">Update</button>
-                <a href="{{ route('course.index') }}" class="btn btn-secondary">Back</a>
+                <label class="mb-1">Subjects <span class="text-danger">*</span></label>
+                <select name="subject_ids[]" class="form-control mb-3" multiple required style="height: 200px;">
+                    @foreach($subjects as $s)
+                        <option value="{{ $s->subject_id }}"
+                            {{ $course->subjects->contains($s->subject_id) ? 'selected' : '' }}>
+                            {{ $s->subject_name }}
+                        </option>
+                    @endforeach
+                </select>
+                <small class="text-muted">Hold Ctrl/Cmd to select multiple.</small>
+
+                <button class="btn btn-success mt-3">Update</button>
+                <a href="{{ route('course.index') }}" class="btn btn-secondary mt-3">Back</a>
             </form>
         </div>
     </div>

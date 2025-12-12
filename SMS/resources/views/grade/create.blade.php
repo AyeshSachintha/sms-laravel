@@ -27,6 +27,17 @@
                            class="form-control mb-3"
                            placeholder="Enter grade name">
 
+                    <label class="mb-1">Class</label>
+                    <select name="class_id" class="form-control mb-3" required>
+                        <option value="">-- Select Class --</option>
+                        @foreach($classes as $c)
+                            <option value="{{ $c->class_id }}">
+                                {{ $c->class_name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+
                     <button class="btn btn-success">Save</button>
                     <a href="{{ route('grade.index') }}" class="btn btn-secondary">Back</a>
                 </form>
