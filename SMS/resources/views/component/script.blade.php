@@ -163,7 +163,7 @@
         });
     });--}}
 
-    // Success message
+    {{--// Success message--}}
     @if(session('success'))
     Swal.fire({
         icon: 'success',

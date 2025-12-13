@@ -36,18 +36,15 @@
                         <td>{{ $course->course_name }}</td>
 
                         <td>
-                            {{--
-                                FIXED:
-                                Course has ONE subject on subject_id.
-                                So $course->subjects cannot be used.
-                                Use $course->subject instead.
-                            --}}
-                            @if($course->subject)
-                                {{ $course->subject->subject_name }}
-                            @else
-                                <em>No subject assigned</em>
-                            @endif
+                            @forelse($course->subjects as $subject)
+                                <span class="badge bg-info">
+            {{ $subject->subject_name }}
+        </span>
+                            @empty
+                                <em>No subjects assigned</em>
+                            @endforelse
                         </td>
+
 
                         <td>
                             <a href="{{ route('course.edit', $course->course_id) }}"
