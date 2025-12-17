@@ -111,7 +111,7 @@
             </li>
             <!--end::Messages Dropdown Menu-->
             <!--begin::Notifications Dropdown Menu-->
-            <li class="nav-item dropdown">
+            {{--<li class="nav-item dropdown">
                 <a class="nav-link" data-bs-toggle="dropdown" href="#">
                     <i class="bi bi-bell-fill"></i>
                     <span class="navbar-badge badge text-bg-warning">15</span>
@@ -136,7 +136,7 @@
                     <div class="dropdown-divider"></div>
                     <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
                 </div>
-            </li>
+            </li>--}}
             <!--end::Notifications Dropdown Menu-->
             <!--begin::Fullscreen Toggle-->
             <li class="nav-item">
@@ -147,7 +147,7 @@
             </li>
             <!--end::Fullscreen Toggle-->
             <!--begin::User Menu Dropdown-->
-            <li class="nav-item dropdown user-menu">
+            {{--<li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     <img
                         src="./assets/img/user2-160x160.jpg"
@@ -179,12 +179,18 @@
                             <div class="col-4 text-center"><a href="#">Friends</a></div>
                         </div>
                         <!--end::Row-->
-                    </li>
+                    </li>--}}
                     <!--end::Menu Body-->
                     <!--begin::Menu Footer-->
                     <li class="user-footer">
-                        <a href="#" class="btn btn-default btn-flat">Profile</a>
-                        <a href="#" class="btn btn-default btn-flat float-end">Sign out</a>
+                        {{--<a href="#" class="btn btn-default btn-flat">Profile</a>--}}
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-default btn-flat float-end">
+                                Sign out
+                            </button>
+                        </form>
+
                     </li>
                     <!--end::Menu Footer-->
                 </ul>

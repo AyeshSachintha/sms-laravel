@@ -1,5 +1,9 @@
 @extends('app')
 
+@php
+    $page_title = "Student ADD";
+@endphp
+
 @section('content')
     <div class="card shadow-sm mt-4 w-75 mx-auto">
         <div class="card-header bg-white"><h4>Add New Student</h4></div>

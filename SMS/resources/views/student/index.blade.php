@@ -1,5 +1,9 @@
 @extends('app')
 
+@php
+    $page_title = "Student List";
+@endphp
+
 @section('content')
 
     @push('scripts')
@@ -14,16 +18,49 @@
         </script>
     @endpush
 
-    <div class="card shadow-sm mt-4">
-        <div class="card-header d-flex justify-content-between align-items-center bg-white">
-            <h4 class="fw-bold mb-0">Student List</h4>
+    <div class="card-header bg-white">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-            <a href="{{ route('student.create') }}" class="btn btn-primary btn-sm">
-                + Add Student
-            </a>
+            <div class="d-flex align-items-center gap-3">
+                <h4 class="fw-bold mb-0">Student List</h4>
+
+                <input type="text" id="searchStudent"
+                       class="form-control"
+                       placeholder="Search..."
+                       style="width:220px;">
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ route('student.create') }}"
+                   class="btn btn-primary btn-sm">
+                    + Add Student
+                </a>
+
+                <a href="{{ route('student.export') }}"
+                   class="btn btn-success btn-sm">
+                    Export Excel
+                </a>
+            </div>
+
+            <form action="{{ route('student.import') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="d-flex gap-2">
+                @csrf
+                <input type="file" name="file"
+                       class="form-control form-control-sm"
+                       style="width:180px;" required>
+
+                <button class="btn btn-info btn-sm">
+                    Import Excel
+                </button>
+            </form>
+
         </div>
+    </div>
 
-        <div class="card-body">
+
+    <div class="card-body">
 
             @if(session('success'))
                 <script>
@@ -36,7 +73,7 @@
                 </script>
             @endif
 
-            <input type="text" id="searchStudent" placeholder="Search..." class="form-control w-25 mb-3">
+            {{--<input type="text" id="searchStudent" placeholder="Search..." class="form-control w-25 mb-3">--}}
 
             <table class="table table-bordered text-center align-middle" id="studentTable">
                 <thead class="table-dark">

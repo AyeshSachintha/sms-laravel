@@ -6,20 +6,63 @@
 
 @section('content')
 
-    <div class="card shadow-sm mt-4">
-        <div class="card-header d-flex justify-content-between">
-            <h4>Course List</h4>
-            <a href="{{ route('course.create') }}" class="btn btn-primary btn-sm">+ Add Course</a>
-        </div>
+    <div class="card-header bg-white">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                <h4 class="fw-bold mb-0">Course List</h4>
+
+                <input type="text" id="searchInput"
+                       class="form-control"
+                       placeholder="Search course..."
+                       style="width:220px;">
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ route('course.create') }}"
+                   class="btn btn-primary btn-sm">
+                    + Add Course
+                </a>
+
+                <a href="{{ route('course.export') }}"
+                   class="btn btn-success btn-sm">
+                    Export Excel
+                </a>
+            </div>
+
+            <form action="{{ route('course.import') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="d-flex gap-2">
+                @csrf
+                <input type="file" name="file"
+                       class="form-control form-control-sm"
+                       style="width:180px;" required>
+
+                <button class="btn btn-info btn-sm">
+                    Import Excel
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <div class="card-body">
 
             {{-- success message --}}
             @if(session('success'))
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
 
-            <table class="table table-bordered">
+          {{--  <input type="text" id="searchInput"
+                   class="form-control mb-3"
+                   style="width: 300px;"
+                   placeholder="Search course...">--}}
+
+
+
+            <table class="table table-bordered" id="courseTable">
                 <thead class="table-dark">
                 <tr>
                     <th>Course ID</th>
@@ -69,5 +112,19 @@
             </table>
         </div>
     </div>
+
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            let searchValue = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#courseTable tbody tr");
+
+            rows.forEach(function (row) {
+                row.style.display = row.textContent.toLowerCase().includes(searchValue)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+
 
 @endsection

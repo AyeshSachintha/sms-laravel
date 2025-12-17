@@ -41,7 +41,9 @@
     </div>
 @endsection--}}
 @extends('app')
-
+@php
+    $page_title = "Teacher ADD";
+@endphp
 @section('content')
     <div class="card shadow-sm mt-4 w-75 mx-auto">
         <div class="card-header bg-white"><h4>Add Teacher</h4></div>

@@ -7,21 +7,56 @@
 
 @section('content')
 
-    <div class="card shadow-sm mt-4">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
-            <h4 class="fw-bold mb-0">Grade List</h4>
+    <div class="card-header bg-white">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-            <div class="d-flex gap-3">
-                <input type="text" id="searchInput" class="form-control"
-                       placeholder="Search grade...">
+            {{-- LEFT : Title + Search --}}
+            <div class="d-flex align-items-center gap-3">
+                <h4 class="fw-bold mb-0">Grade List</h4>
 
-                <a href="{{ route('grade.create') }}" class="btn btn-primary btn-sm px-3">
+                <input type="text"
+                       id="searchInput"
+                       class="form-control"
+                       placeholder="Search grade..."
+                       style="width:220px;">
+            </div>
+
+            {{-- CENTER : Add + Export --}}
+            <div class="d-flex gap-2">
+                <a href="{{ route('grade.create') }}"
+                   class="btn btn-primary btn-sm px-3">
                     + Add Grade
                 </a>
-            </div>
-        </div>
 
-        <div class="card-body">
+                <a href="{{ route('grade.export') }}"
+                   class="btn btn-success btn-sm px-3">
+                    Export Excel
+                </a>
+            </div>
+
+            {{-- RIGHT : Import --}}
+            <form action="{{ route('grade.import') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="d-flex align-items-center gap-2">
+                @csrf
+
+                <input type="file"
+                       name="file"
+                       class="form-control form-control-sm"
+                       style="width:180px;"
+                       required>
+
+                <button class="btn btn-info btn-sm px-3">
+                    Import Excel
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <div class="card-body">
 
             @if(session('success'))
                 <div class="alert alert-success mb-4">

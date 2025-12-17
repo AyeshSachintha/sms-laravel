@@ -5,21 +5,35 @@
 
 @section('content')
 
-    <div class="card shadow-sm mt-4">
+    <div class="d-flex gap-2 align-items-center">
 
-        <div class="card-header d-flex justify-content-between align-items-center bg-white">
-            <h4 class="fw-bold mb-0">Subject List</h4>
+        <input type="text" id="searchInput" class="form-control"
+               placeholder="Search subject..." style="width:200px">
 
-            <div class="d-flex gap-3">
-                <input type="text" id="searchInput" class="form-control" placeholder="Search subject...">
+        <a href="{{ route('subject.create') }}"
+           class="btn btn-primary btn-sm">
+            + Add Subject
+        </a>
 
-                <a href="{{ route('subject.create') }}" class="btn btn-primary btn-sm">
-                    + Add Subject
-                </a>
-            </div>
-        </div>
+        <a href="{{ route('subject.export') }}"
+           class="btn btn-success btn-sm">
+            Export Excel
+        </a>
 
-        <div class="card-body">
+        <form action="{{ route('subject.import') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="d-flex gap-2">
+            @csrf
+            <input type="file" name="file" class="form-control form-control-sm" required>
+            <button class="btn btn-info btn-sm">
+                Import Excel
+            </button>
+        </form>
+
+    </div>
+
+    <div class="card-body">
 
             @if(session('success'))
                 <div class="alert alert-success mb-3">{{ session('success') }}</div>

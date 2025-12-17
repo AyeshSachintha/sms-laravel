@@ -1,16 +1,42 @@
 @extends('app')
-
+@php
+    $page_title = "Teacher List";
+@endphp
 @section('content')
 
-    <div class="card shadow-sm mt-4">
-        <div class="card-header d-flex justify-content-between align-items-center bg-white">
-            <h4 class="fw-bold mb-0">Teacher List</h4>
-            <a href="{{ route('teacher.create') }}" class="btn btn-primary btn-sm">
+    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+        <h4 class="fw-bold mb-0">Teacher List</h4>
+
+        <div class="d-flex gap-2">
+            <input type="text"
+                   id="searchTeacher"
+                   class="form-control form-control-sm"
+                   placeholder="Search teacher...">
+
+            <a href="{{ route('teacher.export') }}"
+               class="btn btn-success btn-sm">
+                Export
+            </a>
+
+            <form action="{{ route('teacher.import') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="d-flex gap-1">
+                @csrf
+                <input type="file" name="file"
+                       class="form-control form-control-sm" required>
+                <button class="btn btn-primary btn-sm">Import</button>
+            </form>
+
+            <a href="{{ route('teacher.create') }}"
+               class="btn btn-primary btn-sm">
                 + Add Teacher
             </a>
         </div>
+    </div>
 
-        <div class="card-body">
+
+    <div class="card-body">
 
             {{-- SUCCESS ALERT --}}
             @if(session('success'))
@@ -25,7 +51,7 @@
             @endif
 
             {{-- SEARCH --}}
-            <input type="text" id="searchTeacher" class="form-control w-25 mb-3" placeholder="Search...">
+            {{--<input type="text" id="searchTeacher" class="form-control w-25 mb-3" placeholder="Search...">--}}
 
             {{-- TABLE --}}
             <table class="table table-bordered text-center align-middle" id="teacherTable">

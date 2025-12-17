@@ -7,6 +7,18 @@
             <h4 class="fw-bold mb-0">Class List</h4>
 
             <a href="{{ route('class.create') }}" class="btn btn-primary btn-sm">+ Add Class</a>
+            <a href="{{ route('class.export') }}" class="btn btn-success btn-sm">
+                Export Excel
+            </a>
+
+            <form action="{{ route('class.import') }}" method="POST" enctype="multipart/form-data" class="d-inline">
+                @csrf
+                <input type="file" name="file" required>
+                <button class="btn btn-primary btn-sm">Import Excel</button>
+            </form>
+
+
+
         </div>
 
         <div class="card-body">
