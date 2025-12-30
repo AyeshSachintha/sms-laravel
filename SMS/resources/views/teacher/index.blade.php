@@ -13,10 +13,17 @@
                    class="form-control form-control-sm"
                    placeholder="Search teacher...">
 
-            <a href="{{ route('teacher.export') }}"
+            <a href="javascript:void(0)"
+               id="exportExcel"
                class="btn btn-success btn-sm">
                 Export
             </a>
+
+
+
+            <a href="#" id="exportPdf" class="btn btn-danger btn-sm">Export PDF</a>
+
+            <input type="hidden" id="exportSearch">
 
             <form action="{{ route('teacher.import') }}"
                   method="POST"
@@ -361,4 +368,29 @@
             });
         });
     </script>
+
+    <script>
+        // keep search value
+        $('#searchTeacher').on('keyup', function () {
+            $('#exportSearch').val($(this).val());
+        });
+
+        // Excel export (FIXED)
+        $('#exportExcel').on('click', function (e) {
+            e.preventDefault(); // 🔴 IMPORTANT
+            let s = $('#exportSearch').val();
+            window.location.href =
+                "{{ route('teacher.export') }}?search=" + encodeURIComponent(s);
+        });
+
+        // PDF export (FIXED)
+        $('#exportPdf').on('click', function (e) {
+            e.preventDefault(); // 🔴 IMPORTANT
+            let s = $('#exportSearch').val();
+            window.location.href =
+                "{{ route('teacher.export.pdf') }}?search=" + encodeURIComponent(s);
+        });
+    </script>
+
+
 @endpush
